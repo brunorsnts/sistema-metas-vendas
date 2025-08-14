@@ -1,0 +1,16 @@
+# Default ignored files
+/shelf/
+/workspace.xml
+# Environment-dependent path to Maven home directory
+/mavenHomeManager.xml
+# Arquivos e pastas do IntelliJ IDEA
+.idea/
+*.iml
+out/
+
+# Arquivos do Banco de Dados H2
+*.mv.db
+*.trace.db
+
+# Arquivos de Log
+*.log
