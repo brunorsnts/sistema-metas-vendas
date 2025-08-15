@@ -32,23 +32,26 @@ O sistema permite o cadastro de vendedores, o registro de metas e vendas mensais
 
 ## 🚀 Como Executar o Projeto
 
-Este projeto foi desenvolvido para ser compilado e executado diretamente pelo terminal, necessitando apenas do JDK.
+Existem duas maneiras de executar este projeto: via terminal ou diretamente por uma IDE.
 
-### Pré-requisitos
+### Método 1: Via Terminal (Linha de Comando)
 
-- **Java Development Kit (JDK)** - Versão 17 ou superior.
-- **Git** para clonar o repositório.
+Este método requer que você tenha o **Java Development Kit (JDK)** instalado e configurado nas variáveis de ambiente do seu sistema.
 
-### Passos para Execução
-
-1.  **Clone o repositório:**
+1.  **Clone o repositório** e entre na pasta do projeto:
     ```bash
     git clone https://github.com/brunorsnts/sistema-metas-vendas.git
     cd sistema-metas-vendas
     ```
 
-2.  **Compile o código-fonte:**
-    Este comando compila todos os arquivos `.java` da pasta `src`, utilizando o driver H2 que está na pasta `lib`, e coloca os arquivos compilados (`.class`) em uma nova pasta chamada `bin`.
+2.  **Crie a Estrutura do Banco de Dados:**
+    Antes de executar o programa, o banco de dados precisa ser inicializado. O H2 criará o arquivo do banco na primeira conexão, mas as tabelas precisam ser criadas.
+    - Use um cliente de banco de dados de sua preferência (DBeaver, SQuirreL SQL, etc.).
+    - Crie uma nova conexão H2 Embedded apontando para um arquivo na raiz do projeto. A URL de conexão, conforme `db.properties`, é: `jdbc:h2:./metas_vendas_db`
+    - Copie o conteúdo do arquivo `schema.sql` e execute-o neste cliente. Isso criará todas as tabelas necessárias.
+
+3.  **Compile o código-fonte:**
+    Este comando compila todos os arquivos `.java`, utilizando o driver H2 da pasta `lib`, e coloca os arquivos `.class` em uma nova pasta `bin`.
 
     *No Linux/macOS:*
     ```bash
@@ -59,8 +62,8 @@ Este projeto foi desenvolvido para ser compilado e executado diretamente pelo te
     javac -cp "lib\h2-2.3.232.jar" -d bin src\application\Program.java src\db\*.java src\model\entities\*.java
     ```
 
-3.  **Execute o programa:**
-    Este comando roda a aplicação, garantindo que o Java consiga encontrar tanto as suas classes compiladas (na pasta `bin`) quanto a biblioteca do H2 (na pasta `lib`).
+4.  **Execute o programa:**
+    Este comando roda a aplicação, garantindo que o Java encontre suas classes (na pasta `bin`) e a biblioteca do H2 (na pasta `lib`).
 
     *No Linux/macOS:*
     ```bash
@@ -70,16 +73,24 @@ Este projeto foi desenvolvido para ser compilado e executado diretamente pelo te
     ```bash
     java -cp "bin;lib\h2-2.3.232.jar" application.Program
     ```
+5.  **Siga as instruções no menu interativo** para usar o sistema.
 
-4.  **Siga as instruções no menu interativo** para usar o sistema.
+---
+### Método 2: Via uma IDE Java (Eclipse, IntelliJ, VS Code, etc.)
 
-##  licença
+1.  **Clone o repositório**.
+2.  **Abra ou importe o projeto na sua IDE de preferência**.
+3.  **Crie a Estrutura do Banco de Dados:** Assim como no método via terminal, você precisará executar o script `schema.sql` em um cliente de banco de dados (como o DBeaver ou a própria ferramenta da IDE, se disponível) para criar as tabelas antes de rodar a aplicação pela primeira vez.
+4.  **Execute a classe principal**:
+    - Encontre o arquivo `Program.java` (em `src/application/Program.java`).
+    - Clique com o botão direito sobre ele e escolha a opção para executar o método `main` (algo como "Run As > Java Application" ou "Run 'Program.main()'").
+
+##  Licença
 
 Este projeto está sob a licença MIT. Veja o arquivo [LICENSE](LICENSE) para mais detalhes.
 
 ## 👨‍💻 Autor
 
-Feito por **Bruno Santos**
+**Bruno Rodrigues**
 
-- **GitHub:** https://github.com/brunorsnts
-- **LinkedIn:** www.linkedin.com/in/bruno-rodrigues-517368206
+- **GitHub:** [@brunorsnts](https://github.com/brunorsnts)
